@@ -1,0 +1,31 @@
+# FastAPI - Framework web moderne
+fastapi==0.109.0
+
+# Uvicorn - Serveur ASGI
+uvicorn==0.27.0
+
+# Variables d'environnement
+python-dotenv==1.0.0
+
+# Connexion MySQL (version plus récente, compatible)
+pymysql==1.1.0
+cryptography==42.0.0
+
+# Validation de données (versions sans Rust)
+pydantic==1.10.13
+
+# Upload de fichiers
+python-multipart==0.0.6
+
+# JWT pour authentification
+PyJWT==2.8.0
+
+# Hachage de mots de passe
+passlib==1.7.4
+bcrypt==4.1.2
+
+# Emails
+email-validator==2.1.0
+
+# Date et temps
+python-dateutil==2.8.2
