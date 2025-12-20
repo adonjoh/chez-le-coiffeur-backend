@@ -1,21 +1,13 @@
-# FastAPI - Framework web moderne
-fastapi==0.109.0
-
-# Uvicorn - Serveur ASGI
-uvicorn==0.27.0
+# Flask - Framework web simple et efficace
+Flask==3.0.0
+Flask-CORS==4.0.0
 
 # Variables d'environnement
 python-dotenv==1.0.0
 
-# Connexion MySQL (version plus récente, compatible)
+# Connexion MySQL
 pymysql==1.1.0
 cryptography==42.0.0
-
-# Validation de données (versions sans Rust)
-pydantic==1.10.13
-
-# Upload de fichiers
-python-multipart==0.0.6
 
 # JWT pour authentification
 PyJWT==2.8.0
@@ -29,3 +21,12 @@ email-validator==2.1.0
 
 # Date et temps
 python-dateutil==2.8.2
+
+# Requests pour les appels API (Orange Money, MTN MoMo)
+requests==2.31.0
+
+# Redis (optionnel - pour le cache)
+redis==5.0.1
+
+# Validation de données
+marshmallow==3.20.1
