@@ -1,4 +1,5 @@
 import atexit
+import os
 from flask import Flask, jsonify
 from flask_cors import CORS
 from flasgger import Swagger
@@ -54,7 +55,7 @@ swagger_template = {
         "termsOfService": "https://salongo.com/terms"
     },
     "basePath": "/",
-    "schemes": ["http", "https"],
+    "schemes": ["https", "http"],  # HTTPS en premier pour la production
     "securityDefinitions": {
         "Bearer": {
             "type": "apiKey",
@@ -91,6 +92,8 @@ def shutdown():
     print("\n👋 Arrêt de l'application...")
     close_database()
 
+# Initialiser au démarrage (pour Gunicorn)
+startup()
 atexit.register(shutdown)
 
 # ==========================================
@@ -98,6 +101,15 @@ atexit.register(shutdown)
 # ==========================================
 @app.route('/')
 def root():
+    """
+    Page d'accueil de l'API
+    ---
+    tags:
+      - General
+    responses:
+      200:
+        description: Informations de base sur l'API
+    """
     return jsonify({
         "message": f"Bienvenue sur {settings.APP_NAME}",
         "version": settings.APP_VERSION,
@@ -108,6 +120,15 @@ def root():
 
 @app.route('/health')
 def health_check():
+    """
+    Vérification de l'état de santé de l'API
+    ---
+    tags:
+      - General
+    responses:
+      200:
+        description: État de santé de l'API
+    """
     return jsonify({
         "status": "healthy",
         "database": "connected",
@@ -134,11 +155,11 @@ def bad_request(error):
 # ==========================================
 from app.routes import auth
 app.register_blueprint(auth.bp, url_prefix="/api/v1/auth")
-# TODO: Ajouter d'autres blueprints comme salons, reservations, payments, etc.
 
 # ==========================================
-# DÉVELOPPEMENT LOCAL
+# DÉVELOPPEMENT LOCAL UNIQUEMENT
 # ==========================================
 if __name__ == "__main__":
-    startup()  # pour dev local uniquement
+    # Cette partie ne s'exécute QUE en développement local
+    # En production, Gunicorn gère l'exécution
     app.run(host=settings.HOST, port=settings.PORT, debug=settings.DEBUG)
