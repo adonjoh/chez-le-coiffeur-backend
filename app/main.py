@@ -5,6 +5,8 @@ from flask_cors import CORS
 from flasgger import Swagger
 from app.config.settings import settings
 from app.config.database import init_database, close_database
+from app.routes import debug
+app.register_blueprint(debug.bp, url_prefix="/api/v1")
 
 # Créer l'application Flask
 app = Flask(__name__)
