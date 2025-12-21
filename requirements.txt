@@ -2,6 +2,10 @@
 Flask==3.0.0
 Flask-CORS==4.0.0
 
+# Swagger/OpenAPI Documentation
+flasgger==0.9.7.1
+flask-swagger-ui==4.11.1
+
 # Variables d'environnement
 python-dotenv==1.0.0
 
