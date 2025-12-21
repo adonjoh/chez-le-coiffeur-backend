@@ -1,3 +1,4 @@
+import atexit
 from flask import Flask, jsonify
 from flask_cors import CORS
 from flasgger import Swagger
@@ -47,12 +48,9 @@ swagger_template = {
     "swagger": "2.0",
     "info": {
         "title": settings.APP_NAME,
-        "description": "API Backend pour l'application de réservation de salons de coiffure SalonGo",
+        "description": "API Backend pour l'application SalonGo",
         "version": settings.APP_VERSION,
-        "contact": {
-            "name": "SalonGo Team",
-            "email": "contact@salongo.com"
-        },
+        "contact": {"name": "SalonGo Team", "email": "contact@salongo.com"},
         "termsOfService": "https://salongo.com/terms"
     },
     "basePath": "/",
@@ -64,19 +62,7 @@ swagger_template = {
             "in": "header",
             "description": "JWT Authorization header. Format: 'Bearer {token}'"
         }
-    },
-    "tags": [
-        {"name": "Authentication", "description": "Endpoints d'authentification"},
-        {"name": "Users", "description": "Gestion des profils utilisateurs"},
-        {"name": "Salons", "description": "Gestion des salons"},
-        {"name": "Services", "description": "Gestion des services"},
-        {"name": "Coiffeurs", "description": "Gestion des coiffeurs"},
-        {"name": "Reservations", "description": "Gestion des réservations"},
-        {"name": "Payments", "description": "Gestion des paiements"},
-        {"name": "Reviews", "description": "Gestion des avis"},
-        {"name": "Notifications", "description": "Gestion des notifications"},
-        {"name": "General", "description": "Endpoints généraux"}
-    ]
+    }
 }
 
 swagger = Swagger(app, config=swagger_config, template=swagger_template)
@@ -91,13 +77,12 @@ def startup():
     print("="*60)
     print(f"🌍 Environnement: {settings.ENVIRONMENT}")
     print(f"🔧 Debug Mode: {settings.DEBUG}")
-    
-    # Initialiser la connexion à la base de données
+
     if init_database():
         print("✅ Base de données initialisée avec succès")
     else:
         print("⚠️ Base de données non initialisée")
-    
+
     print("\n📚 Documentation Swagger disponible sur: /docs")
     print("="*60 + "\n")
 
@@ -106,13 +91,7 @@ def shutdown():
     print("\n👋 Arrêt de l'application...")
     close_database()
 
-import atexit
 atexit.register(shutdown)
-
-# Exécuter startup une seule fois avant la première requête
-@app.before_first_request
-def on_startup():
-    startup()
 
 # ==========================================
 # ROUTES DE BASE
@@ -151,15 +130,15 @@ def bad_request(error):
     return jsonify({"error": "Requête invalide", "message": "Données envoyées incorrectes"}), 400
 
 # ==========================================
-# ENREGISTREMENT DES BLUEPRINTS
+# BLUEPRINTS
 # ==========================================
 from app.routes import auth
 app.register_blueprint(auth.bp, url_prefix="/api/v1/auth")
-
 # TODO: Ajouter d'autres blueprints comme salons, reservations, payments, etc.
 
 # ==========================================
 # DÉVELOPPEMENT LOCAL
 # ==========================================
 if __name__ == "__main__":
+    startup()  # pour dev local uniquement
     app.run(host=settings.HOST, port=settings.PORT, debug=settings.DEBUG)
