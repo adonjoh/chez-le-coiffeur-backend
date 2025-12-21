@@ -5,10 +5,10 @@ from flask_cors import CORS
 from flasgger import Swagger
 from app.config.settings import settings
 from app.config.database import init_database, close_database
-from app.routes import debug
-app.register_blueprint(debug.bp, url_prefix="/api/v1")
 
-# Créer l'application Flask
+# ==========================================
+# CRÉER L'APPLICATION FLASK
+# ==========================================
 app = Flask(__name__)
 
 # ==========================================
@@ -153,10 +153,22 @@ def bad_request(error):
     return jsonify({"error": "Requête invalide", "message": "Données envoyées incorrectes"}), 400
 
 # ==========================================
-# BLUEPRINTS
+# ENREGISTREMENT DES BLUEPRINTS
 # ==========================================
+
+# Routes d'authentification
 from app.routes import auth
 app.register_blueprint(auth.bp, url_prefix="/api/v1/auth")
+
+# Routes de debug (TEMPORAIRE - à supprimer en production)
+from app.routes import debug
+app.register_blueprint(debug.bp, url_prefix="/api/v1")
+
+# TODO: Ajouter d'autres blueprints
+# from app.routes import salons, reservations, payments
+# app.register_blueprint(salons.bp, url_prefix="/api/v1/salons")
+# app.register_blueprint(reservations.bp, url_prefix="/api/v1/reservations")
+# app.register_blueprint(payments.bp, url_prefix="/api/v1/payments")
 
 # ==========================================
 # DÉVELOPPEMENT LOCAL UNIQUEMENT
