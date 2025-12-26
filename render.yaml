@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: salongo-api
+    env: python
+    plan: free
+    region: frankfurt
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn -w 3 -b 0.0.0.0:$PORT app.main:app
+    healthCheckPath: /health
+    autoDeploy: true
