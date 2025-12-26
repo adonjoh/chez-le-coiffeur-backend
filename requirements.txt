@@ -34,3 +34,6 @@ redis==5.0.1
 
 # Validation de données
 marshmallow==3.20.1
+
+# Serveur WSGI pour déploiement
+gunicorn==21.2.0
