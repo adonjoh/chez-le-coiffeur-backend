@@ -63,6 +63,10 @@ swagger_template = {
     },
     "tags": [
         {
+            "name": "Check",
+            "description": "Endpoints de vérification (disponibilité téléphone, etc.)"
+        },
+        {
             "name": "Authentication",
             "description": "Endpoints d'authentification (inscription, connexion, refresh, logout)"
         },
@@ -247,9 +251,10 @@ def bad_request(error):
 # ENREGISTREMENT DES BLUEPRINTS (ROUTES)
 # ==========================================
 
-from app.routes import auth
+from app.routes import auth, check
 
 app.register_blueprint(auth.bp, url_prefix="/api/v1/auth")
+app.register_blueprint(check.bp, url_prefix="/api/v1/check")
 
 # TODO: Ajouter d'autres routes
 # from app.routes import salons, reservations, payments
